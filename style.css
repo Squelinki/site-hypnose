@@ -291,13 +291,22 @@ h1 > .eyebrow { display: block; font-family: var(--police-texte); font-style: no
 .sec--sauge { background: var(--sauge-fond); }
 .avis-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px 48px; }
 .avis-head .h2 { margin-bottom: 0; }
+.avis-scores { display: flex; flex-wrap: wrap; gap: 14px; }
 .avis-score { display: flex; align-items: center; gap: 20px; padding: 20px 28px 20px 24px; border-radius: var(--arrondi); background: var(--creme); }
+.avis-sur { font-size: .42em; color: var(--gris); margin-left: 2px; }
+.avis-source { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--terracotta); }
+.avis-source svg { width: 15px; height: 15px; }
+.avis-etoiles { --note: 100%; display: inline-block; width: 88px; height: 17px; vertical-align: -2px;
+  background: linear-gradient(90deg, #D9A73F var(--note), rgba(148,83,58,.22) var(--note));
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.3l-5.9 3.2 1.2-6.5-4.8-4.6 6.6-.9z'/%3E%3C/svg%3E") 0 0 / 17.6px 17px repeat-x;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.3l-5.9 3.2 1.2-6.5-4.8-4.6 6.6-.9z'/%3E%3C/svg%3E") 0 0 / 17.6px 17px repeat-x; }
+.avis-via { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; font-size: 12.5px; color: var(--gris); }
+.avis-via svg { width: 14px; height: 14px; }
 .avis-pct { font-family: var(--police-titres); font-size: 50px; line-height: 1; color: var(--sauge-profonde); white-space: nowrap; }
 .avis-score-txt { font-size: 15.5px; line-height: 1.4; }
 .avis-score-txt .small { margin-top: 2px; }
 .avis-fb { display: inline-block; margin-top: 8px; font-size: 14.5px; color: var(--sauge-profonde); text-decoration: none; border-bottom: 1px solid currentColor; }
 .avis-fb:hover { color: var(--encre); }
-.avis-fb + .avis-fb { display: table; margin-top: 6px; }   /* lien « Laisser un avis Google » sous celui de Facebook */
 .avis-scroll { margin-top: 44px; }
 .avis-list { list-style: none; margin: 0; padding: 0; columns: 3; column-gap: 18px; }
 .avis-list > li { break-inside: avoid; padding-bottom: 18px; }
@@ -504,6 +513,8 @@ h1 > .eyebrow { display: block; font-family: var(--police-texte); font-style: no
   .mobile-bar .btn { flex: 1; height: 48px; font-size: 15px; }
   .avis-head { gap: 22px; }
   .avis-score { padding: 18px 22px 18px 20px; gap: 16px; }
+  .avis-scores { width: 100%; gap: 10px; }
+  .avis-scores .avis-score { flex: 1 1 150px; flex-direction: column; align-items: flex-start; gap: 6px; padding: 16px 18px; }
   .avis-pct { font-size: 38px; }
   .avis-score-txt { font-size: 15px; }
   .avis-scroll { margin: 30px -22px 0; padding: 0 22px 4px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 22px; scrollbar-width: none; overscroll-behavior-x: contain; }

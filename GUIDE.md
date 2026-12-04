@@ -53,7 +53,7 @@ Pages CMS est gratuit et open source. Il n'héberge rien : il enregistre directe
 |---|---|
 | **Annonces et décorations** | Les bandeaux, encarts et décorations de chaque période de l'année (section 3) |
 | **Coordonnées, horaires et tarifs** | Téléphone, e-mail, adresse, accès, horaires, tarifs, moyens de paiement, réseaux sociaux, fiche Google, adresse du formulaire. Repris automatiquement sur toutes les pages et transmis à Google |
-| **Avis** | Les témoignages de l'accueil (le plus récent en premier) et le nombre de recommandations |
+| **Avis** | Les témoignages de l'accueil, Facebook et Google mélangés (triés automatiquement, le plus récent en premier : choisissez « Publié sur » pour chaque avis), le nombre de recommandations Facebook, et la note et le nombre d'avis Google (à recopier de temps en temps depuis la fiche Google ; 0 avis = rien d'affiché côté Google) |
 | **Vrai ou faux ?** | Le petit jeu de l'accueil, qui remplace la liste de questions : une affirmation, on répond « Vrai » ou « Faux », la carte se retourne et donne l'explication. L'interrupteur tout en haut l'active ou le désactive |
 | **Questions fréquentes (FAQ)** | La FAQ classique de l'accueil (« Vos questions »), affichée à la place du jeu quand « Vrai ou faux ? » est désactivé |
 | **Pages thématiques** | Les pages « Arrêt du tabac », « Sommeil », « Stress et anxiété », « Poids et alimentation », « Peurs et phobies » (section 3 bis) ; on peut en ajouter |

@@ -281,7 +281,21 @@ def preparer_avis(avis):
             except ValueError:
                 raise Erreur(f"Avis de {x.get('nom')} : date non comprise « {d} » (format attendu : AAAA-MM-JJ).")
         x["date_iso"], x["date_texte"] = d.isoformat(), date_fr(d)
-    avis["sans_commentaire"] = max(0, int(avis.get("recommandations") or 0) - len(avis.get("liste") or []))
+    for x in avis.get("liste") or []:
+        x["source"] = "google" if chaine(x.get("source")).strip().lower() == "google" else "facebook"
+    avis["liste"] = sorted(avis.get("liste") or [], key=lambda x: x["date_iso"], reverse=True)
+    nb_fb = sum(1 for x in avis["liste"] if x["source"] == "facebook")
+    avis["nb_google_affiches"] = len(avis["liste"]) - nb_fb
+    avis["sans_commentaire"] = max(0, int(avis.get("recommandations") or 0) - nb_fb)
+    # avis Google : note sur 5 (virgule française) et nombre ; rien n'est affiché si le nombre vaut 0
+    try:
+        note = float(chaine(avis.get("google_note")).replace(",", ".") or 0)
+    except ValueError:
+        raise Erreur(f"Avis : note Google non comprise « {avis.get('google_note')} » (par exemple 5 ou 4.9).")
+    avis["google_nombre"] = int(avis.get("google_nombre") or 0)
+    avis["google_note_texte"] = f"{note:.1f}".replace(".", ",")
+    avis["google_etoiles"] = max(0, min(100, round(note / 5 * 100)))
+    avis["google_lien"] = chaine(avis.get("google_lien")).strip()
     return avis
 
 
