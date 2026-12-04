@@ -12,7 +12,7 @@
         <a class="btn btn-ghost" href="tel:{{ infos.tel }}">{{ icone('telephone') }}{{ infos.telephone }}</a>
       </div>
       <p class="meta"><span>{{ infos.horaires_court }} · <span class="nw">sur rendez-vous</span></span></p>
-      <p class="meta meta-avis"><a href="#temoignages">{{ icone('avis') }}{{ avis.pourcentage }}&nbsp;% de recommandations · {{ avis.recommandations }}&nbsp;avis&nbsp;Facebook</a></p>
+      <p class="meta meta-avis"><a href="#temoignages">{{ icone('avis') }}{% if avis.google_nombre %}<span class="nw">{{ avis.google_note_texte }}/5 sur Google</span> · <span class="nw">{{ avis.pourcentage }}&nbsp;% recommandée sur Facebook</span>{% else %}{{ avis.pourcentage }}&nbsp;% de recommandations · {{ avis.recommandations }}&nbsp;avis&nbsp;Facebook{% endif %}</a></p>
     </div>
     <div class="hero-visual">
       <!-- PHOTO : assets/img/caroline-roulleau.jpg (portrait vertical, format 4:5) -->
@@ -109,27 +109,41 @@
         <p class="eyebrow">Témoignages</p>
         <h2 class="h2" id="t-avis">Ils me recommandent</h2>
       </div>
-      <div class="avis-score">
-        <p class="avis-pct">{{ avis.pourcentage }}&nbsp;%</p>
-        <div class="avis-score-txt">
-          <p>de recommandations</p>
-          <p class="small">sur {{ avis.recommandations }} avis</p>
-          <a class="avis-fb" href="{{ avis.lien }}" target="_blank" rel="noopener">Voir sur Facebook<span class="sr-only"> (nouvel onglet)</span>&nbsp;<span class="arr" aria-hidden="true">→</span></a>
-{%- if infos.fiche_google %}
-          <a class="avis-fb" href="{{ infos.fiche_google|attr }}" target="_blank" rel="noopener">Laisser un avis Google<span class="sr-only"> (nouvel onglet)</span>&nbsp;<span class="arr" aria-hidden="true">→</span></a>
+      <div class="avis-scores">
+{%- set lien_google = avis.google_lien or infos.fiche_google %}
+{%- if avis.google_nombre %}
+        <div class="avis-score">
+          <p class="avis-pct">{{ avis.google_note_texte }}<span class="avis-sur">/5</span></p>
+          <div class="avis-score-txt">
+            <p class="avis-source">{{ icone('google') }}Google</p>
+            <p><span class="avis-etoiles" style="--note: {{ avis.google_etoiles }}%" role="img" aria-label="{{ avis.google_note_texte }} étoiles sur 5"></span></p>
+            <p class="small">{{ avis.google_nombre }}&nbsp;avis</p>
+{%- if lien_google %}
+            <a class="avis-fb" href="{{ lien_google|attr }}" target="_blank" rel="noopener">Lire les avis<span class="sr-only"> Google (nouvel onglet)</span>&nbsp;<span class="arr" aria-hidden="true">→</span></a>
 {%- endif %}
+          </div>
+        </div>
+{%- endif %}
+        <div class="avis-score">
+          <p class="avis-pct">{{ avis.pourcentage }}&nbsp;%</p>
+          <div class="avis-score-txt">
+            <p class="avis-source">{{ icone('facebook') }}Facebook</p>
+            <p>de recommandations</p>
+            <p class="small">sur {{ avis.recommandations }}&nbsp;avis</p>
+            <a class="avis-fb" href="{{ avis.lien }}" target="_blank" rel="noopener">Lire les avis<span class="sr-only"> Facebook (nouvel onglet)</span>&nbsp;<span class="arr" aria-hidden="true">→</span></a>
+          </div>
         </div>
       </div>
     </div>
-    <div class="avis-scroll" role="region" tabindex="0" aria-label="Avis publiés sur Facebook">
+    <div class="avis-scroll" role="region" tabindex="0" aria-label="Avis publiés sur Google et Facebook">
     <ul class="avis-list" role="list">
 {%- for x in avis.liste %}
-      <li><figure class="avis"><blockquote>{{ x.texte|texte }}</blockquote><figcaption><span class="avis-nom{{ ' nw' if '-' in x.nom }}">{{ x.nom|texte }}</span> <time datetime="{{ x.date_iso }}">{{ x.date_texte }}</time></figcaption></figure></li>
+      <li><figure class="avis"><blockquote>{{ x.texte|texte }}</blockquote><figcaption><span class="avis-nom{{ ' nw' if '-' in x.nom }}">{{ x.nom|texte }}</span> <time datetime="{{ x.date_iso }}">{{ x.date_texte }}</time><span class="avis-via avis-via--{{ x.source }}">{{ icone(x.source) }}{{ 'Google' if x.source == 'google' else 'Facebook' }}</span></figcaption></figure></li>
 {%- endfor %}
     </ul>
     </div>
     <p class="avis-hint" aria-hidden="true">Faites glisser pour lire les autres avis <span class="arr">→</span></p>
-    <p class="avis-note">Avis publiés par leurs auteurs sur ma page Facebook et reproduits ici sans sélection, du plus récent au plus ancien{% if avis.sans_commentaire %} ; {{ avis.sans_commentaire }} autre{{ 's' if avis.sans_commentaire > 1 }} personne{{ 's' if avis.sans_commentaire > 1 }} m'{{ 'ont' if avis.sans_commentaire > 1 else 'a' }} recommandée sans commentaire{% endif %}. Noms abrégés, orthographe corrigée. Avis non vérifiés (<a href="mentions-legales.html#avis">en savoir plus</a>).</p>
+    <p class="avis-note">Avis publiés par leurs auteurs sur ma {{ 'fiche Google et ma ' if avis.nb_google_affiches else '' }}page Facebook et reproduits ici sans sélection, du plus récent au plus ancien{% if avis.sans_commentaire %} ; sur Facebook, {{ avis.sans_commentaire }} autre{{ 's' if avis.sans_commentaire > 1 }} personne{{ 's' if avis.sans_commentaire > 1 }} m'{{ 'ont' if avis.sans_commentaire > 1 else 'a' }} recommandée sans commentaire{% endif %}. Noms abrégés, orthographe corrigée. Avis non vérifiés (<a href="mentions-legales.html#avis">en savoir plus</a>).{% if lien_google %} Vous avez consulté&nbsp;? <a href="{{ (infos.fiche_google or lien_google)|attr }}" target="_blank" rel="noopener">Laisser un avis Google<span class="sr-only"> (nouvel onglet)</span></a>, merci&nbsp;!{% endif %}</p>
   </div>
 </section>
 

@@ -291,13 +291,22 @@ h1 > .eyebrow { display: block; font-family: var(--police-texte); font-style: no
 .sec--sauge { background: var(--sauge-fond); }
 .avis-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px 48px; }
 .avis-head .h2 { margin-bottom: 0; }
+.avis-scores { display: flex; flex-wrap: wrap; gap: 14px; }
 .avis-score { display: flex; align-items: center; gap: 20px; padding: 20px 28px 20px 24px; border-radius: var(--arrondi); background: var(--creme); }
+.avis-sur { font-size: .42em; color: var(--gris); margin-left: 2px; }
+.avis-source { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--terracotta); }
+.avis-source svg { width: 15px; height: 15px; }
+.avis-etoiles { --note: 100%; display: inline-block; width: 88px; height: 17px; vertical-align: -2px;
+  background: linear-gradient(90deg, #D9A73F var(--note), rgba(148,83,58,.22) var(--note));
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.3l-5.9 3.2 1.2-6.5-4.8-4.6 6.6-.9z'/%3E%3C/svg%3E") 0 0 / 17.6px 17px repeat-x;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.3l-5.9 3.2 1.2-6.5-4.8-4.6 6.6-.9z'/%3E%3C/svg%3E") 0 0 / 17.6px 17px repeat-x; }
+.avis-via { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; font-size: 12.5px; color: var(--gris); }
+.avis-via svg { width: 14px; height: 14px; }
 .avis-pct { font-family: var(--police-titres); font-size: 50px; line-height: 1; color: var(--sauge-profonde); white-space: nowrap; }
 .avis-score-txt { font-size: 15.5px; line-height: 1.4; }
 .avis-score-txt .small { margin-top: 2px; }
 .avis-fb { display: inline-block; margin-top: 8px; font-size: 14.5px; color: var(--sauge-profonde); text-decoration: none; border-bottom: 1px solid currentColor; }
 .avis-fb:hover { color: var(--encre); }
-.avis-fb + .avis-fb { display: table; margin-top: 6px; }   /* lien « Laisser un avis Google » sous celui de Facebook */
 .avis-scroll { margin-top: 44px; }
 .avis-list { list-style: none; margin: 0; padding: 0; columns: 3; column-gap: 18px; }
 .avis-list > li { break-inside: avoid; padding-bottom: 18px; }
@@ -504,6 +513,8 @@ h1 > .eyebrow { display: block; font-family: var(--police-texte); font-style: no
   .mobile-bar .btn { flex: 1; height: 48px; font-size: 15px; }
   .avis-head { gap: 22px; }
   .avis-score { padding: 18px 22px 18px 20px; gap: 16px; }
+  .avis-scores { width: 100%; gap: 10px; }
+  .avis-scores .avis-score { flex: 1 1 150px; flex-direction: column; align-items: flex-start; gap: 6px; padding: 16px 18px; }
   .avis-pct { font-size: 38px; }
   .avis-score-txt { font-size: 15px; }
   .avis-scroll { margin: 30px -22px 0; padding: 0 22px 4px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 22px; scrollbar-width: none; overscroll-behavior-x: contain; }
@@ -773,21 +784,33 @@ h1 > .eyebrow { display: block; font-family: var(--police-texte); font-style: no
 .deco-rentree .craie { font: italic 17.5px/1 var(--police-titres); fill: #F5F2E8; }
 .deco-rentree .craie.longue { font-size: 15.5px; }
 
-/* Calendrier de l'Avent : un paquet qui porte le numéro du jour ; ouvert, il offre le conseil du jour */
-.deco.deco-avent { inset: auto -24px -22px auto; width: 128px; height: 143px; }
+/* Calendrier de l'Avent : un paquet bien en vue qui porte le numéro du jour, avec son étiquette ; ouvert, il offre le conseil du jour */
+.deco.deco-avent { inset: auto -30px -34px auto; width: 156px; height: 174px; }
 .deco-avent svg { transform-origin: 50% 100%; filter: drop-shadow(0 10px 12px rgba(47,43,38,.25)); }
-.deco-avent .jour { font: 15px/1 var(--police-titres); fill: #94533A; }
+.deco-avent .jour { font: 700 17px/1 var(--police-titres); fill: #fff; }
 .deco-avent .couvercle { transform-box: view-box; transform-origin: 16px 80px; }
 .deco-avent.ouvert .couvercle { transform: translate(-6px, -14px) rotate(-26deg); }
 .deco-avent .lueur { opacity: 0; }
 .deco-avent.ouvert .lueur { opacity: 1; }
-.deco-avent .deco-bulle { max-width: 250px; }
+.deco-avent .aura { opacity: .55; }
+.deco-avent.vu .aura, .deco-avent.ouvert .aura { opacity: 0; }
+.deco-avent .deco-bouton { position: relative; }
+.avent-etiquette { position: absolute; left: 50%; top: calc(100% + 4px); display: block; padding: 6px 13px 7px; border-radius: 999px;
+  background: var(--creme); color: var(--gris); font: 12.5px/1.25 var(--police-texte); text-align: center; white-space: nowrap;
+  box-shadow: 0 8px 20px -10px rgba(47,43,38,.45), 0 0 0 1px rgba(200,115,79,.28); transform: translateX(-50%); }
+.avent-etiquette b { display: block; color: var(--sauge-profonde); font: italic 14px/1.2 var(--police-titres); }
+.avent-etiquette sup, .avent-titre sup { font-size: .7em; line-height: 0; }
+.deco-avent .deco-bouton:hover .avent-etiquette { box-shadow: 0 8px 20px -10px rgba(47,43,38,.45), 0 0 0 1.5px rgba(200,115,79,.6); }
+.deco-avent .deco-bulle { max-width: 290px; padding: 13px 16px 14px; }
+.avent-titre { display: block; margin-bottom: 5px; color: var(--terracotta); font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.avent-conseil { display: block; color: var(--encre); font: italic 16px/1.45 var(--police-titres); }
+.avent-suite { display: block; margin-top: 7px; color: var(--sauge-profonde); font-size: 12.5px; }
 
 /* Ailleurs que sur l'accueil (grands écrans) : au pied du haut de page, à droite */
 .page-hero > .deco.deco-galette { inset: auto 4% 6px auto; width: 118px; height: 132px; z-index: 2; }
 .page-hero > .deco.deco-crepe { inset: auto 4% 6px auto; width: 140px; height: 102px; z-index: 2; }
 .page-hero > .deco.deco-rentree { inset: auto 4% 10px auto; width: 140px; height: 114px; z-index: 2; }
-.page-hero > .deco.deco-avent { inset: auto 4% 6px auto; width: 104px; height: 116px; z-index: 2; }
+.page-hero > .deco.deco-avent { inset: auto 4% 44px auto; width: 104px; height: 116px; z-index: 2; }
 .page-hero > .deco.deco-poisson { inset: auto 7% 30% auto; width: 84px; height: 54px; z-index: 2; }
 
 /* Ailleurs que sur l'accueil : cloche et lune dans le coin du haut de page */
@@ -860,18 +883,24 @@ h1 > .eyebrow { display: block; font-family: var(--police-texte); font-style: no
   .deco.deco-galette { width: 118px; height: 132px; right: -10px; bottom: -20px; }
   .deco.deco-crepe { width: 136px; height: 99px; right: -14px; bottom: -10px; }
   .deco.deco-rentree { width: 132px; height: 107px; right: -12px; bottom: -18px; }
-  .deco.deco-avent { width: 100px; height: 111px; right: -10px; bottom: -16px; }
+  .deco.deco-avent { width: 122px; height: 136px; right: -8px; bottom: -30px; }
   .deco.deco-poisson { width: 76px; height: 49px; right: -8px; top: 38%; }
   .deco.deco-glace { width: 80px; height: 157px; right: -8px; bottom: -14px; }
   .deco.deco-fusee { width: 72px; height: 160px; right: -8px; bottom: -14px; }
   .deco-artifice { display: none; }
   .deco.deco-fanions { height: 24px; }
-  .deco-avent .deco-bulle { max-width: 215px; }
+  .deco-avent .deco-bulle { max-width: 250px; }
+  .avent-etiquette { left: auto; right: 2px; font-size: 11.5px; padding: 5px 11px 6px; transform: none; }
+  .avent-etiquette b { font-size: 13px; }
   .page-hero > .deco.deco-objet { display: none; }
   .deco-bulle { max-width: 205px; font-size: 13px; }
   .a-guirlande .hero-grid { padding-top: 30px; }
   .a-fanions .hero-grid { padding-top: 26px; }
   .encart-seul { grid-template-columns: 1fr; gap: 18px; }
+}
+
+@media (max-width: 380px) {
+  .deco.deco-avent { width: 100px; height: 111px; right: -6px; bottom: -28px; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -907,6 +936,8 @@ h1 > .eyebrow { display: block; font-family: var(--police-texte); font-style: no
   @keyframes deco-efface { to { opacity: 0; } }
   @keyframes deco-brille { 25% { rotate: -7deg; } 75% { rotate: 7deg; } }
   @keyframes deco-plop { 0% { translate: 0 -30px; scale: .9 1.1; opacity: 0; } 60% { translate: 0 2px; scale: 1.08 .92; opacity: 1; } 100% { translate: 0 0; scale: 1; } }
+  @keyframes deco-aura { from { opacity: .2; } to { opacity: .75; } }
+  @keyframes deco-appel { 0%, 100% { scale: 1; } 25%, 65% { scale: 1.12; } 45% { scale: 1.04; } }
   @keyframes deco-frisson { 0%, 84%, 100% { rotate: 0deg; } 88% { rotate: -3deg; } 92% { rotate: 3deg; } 96% { rotate: -1.5deg; } }
   @keyframes deco-fa-rayon {
     0%, 9% { transform: rotate(var(--a)) translateX(0) scaleX(.2); opacity: 0; }
@@ -959,7 +990,9 @@ h1 > .eyebrow { display: block; font-family: var(--police-texte); font-style: no
   .deco-poisson.nage .queue { animation-duration: .22s; }
   .deco-poisson.nage .scotch { animation: deco-scotch .7s ease-in both; }
   .deco-rentree.efface .craie { animation: deco-efface .3s ease forwards; }
-  .deco-avent:not(.ouvert) svg { animation: deco-frisson 5s ease-in-out infinite; }
+  .deco-avent:not(.ouvert):not(.vu) svg { animation: deco-frisson 3.4s ease-in-out infinite; }
+  .deco-avent:not(.ouvert):not(.vu) .aura { animation: deco-aura 2.4s ease-in-out infinite alternate; }
+  .deco-avent.appel .deco-bouton { animation: deco-appel 1.5s ease-in-out; }
   .deco-glace .boule { transform-box: fill-box; transform-origin: 50% 100%; }
   .deco-glace .boule.plop { animation: deco-plop .55s cubic-bezier(.3,1.5,.5,1); }
   .deco-glace.complete .cerise { transform-box: fill-box; transform-origin: 50% 100%; animation: deco-plop .6s cubic-bezier(.3,1.5,.5,1); }

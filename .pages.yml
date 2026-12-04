@@ -304,13 +304,25 @@ content:
       - name: lien
         label: Lien vers les avis Facebook
         type: string
+      - name: google_note
+        label: Note Google (sur 5)
+        type: number
+        description: "Par exemple 5 ou 4.9. Recopiez la note affichée sur la fiche Google."
+      - name: google_nombre
+        label: Nombre d'avis Google
+        type: number
+        description: "Mettez 0 pour ne rien afficher côté Google."
+      - name: google_lien
+        label: Lien pour lire les avis Google (facultatif)
+        type: string
+        description: "Adresse de la fiche Google (bouton Partager). Vide : on utilise la fiche Google des infos pratiques."
       - name: liste
-        label: Avis affichés (le plus récent en premier)
+        label: "Avis affichés (Facebook et Google : ils sont triés automatiquement, le plus récent en premier)"
         type: object
         list:
           collapsible:
             collapsed: true
-            summary: "{nom} · {date}"
+            summary: "{nom} · {source} · {date}"
         fields:
           - name: texte
             label: Avis
@@ -320,6 +332,16 @@ content:
             label: Prénom et initiale du nom
             type: string
             required: true
+          - name: source
+            label: Publié sur
+            type: select
+            default: facebook
+            options:
+              values:
+                - value: facebook
+                  label: Facebook
+                - value: google
+                  label: Google
           - name: date
             label: Date de publication
             type: date

@@ -19,7 +19,7 @@
    - les fanions du 14 juillet : un clic fait onduler toute la ligne ;
    - la lune (Journée du sommeil) : elle s'endort ;
    - l'ardoise de la rentrée : elle écrit de bonnes résolutions et lance des avions en papier ;
-   - le calendrier de l'Avent : chaque jour, une case s'ouvre sur un petit conseil bien-être ;
+   - le calendrier de l'Avent : chaque jour, une case s'ouvre sur un petit conseil bien-être (lien direct : index.html#calendrier-avent) ;
    - les ampoules de la guirlande : une vague de lumière ;
    - la photo de l'accueil (et de « Qui suis-je ? ») : une gerbe aux couleurs du moment.
    Un seul objet à cliquer à la fois : si deux périodes se chevauchent, c'est
@@ -252,6 +252,7 @@
     o.bulle.innerHTML = fr(texte);
     o.bulle.classList.add('vue');
     clearTimeout(o.minuterie);
+    if (duree === -1) { return; }   /* la bulle reste ouverte (refermée par l'objet lui-même) */
     o.minuterie = setTimeout(function () { o.bulle.classList.remove('vue'); }, duree || 4500);
   }
 
@@ -607,17 +608,26 @@
     });
   }
 
-  /* Calendrier de l'Avent (1er – 24 décembre) : un paquet cadeau qui porte le numéro du jour.
-     Ouvert, il offre le petit conseil bien-être du jour (textes modifiables dans le CMS). */
+  /* Calendrier de l'Avent (1er – 24 décembre) : un paquet cadeau qui porte le numéro du jour, bien en vue au pied de la photo,
+     avec une étiquette « Calendrier de l'Avent ». Ouvert, il offre le petit conseil bien-être du jour (textes modifiables
+     dans le CMS) ; la bulle reste ouverte jusqu'à ce qu'on referme le paquet. Tant que la case du jour n'a pas été ouverte,
+     le paquet brille doucement et frémit ; ensuite il se fait discret jusqu'au lendemain.
+     Un lien vers index.html#calendrier-avent (par exemple dans le bandeau) fait défiler jusqu'au paquet. */
   function conseilsAvent() {
     var c = document.getElementById('conseils-avent');
     try { return c ? JSON.parse(c.textContent) : []; } catch (e) { return []; }
   }
 
   function texteAvent(n, conseils) {
-    if (!n) { return '<b>Joyeuses fêtes !</b> Prenez bien soin de vous.'; }
+    if (!n) { return '<span class="avent-titre">Calendrier de l\'Avent</span><span class="avent-conseil">Joyeuses fêtes ! Prenez bien soin de vous.</span>'; }
     var c = conseils.length ? conseils[(n - 1) % conseils.length] : '';
-    return '<b>' + n + (n === 1 ? '<sup>er</sup>' : '') + ' décembre</b> · ' + (c ? 'Le conseil du jour : ' + echappe(c) : 'Belle journée à vous !');
+    return '<span class="avent-titre">Calendrier de l\'Avent · ' + n + (n === 1 ? '<sup>er</sup>' : '') + ' décembre</span>' +
+      '<span class="avent-conseil">' + (c ? echappe(c) : 'Belle journée à vous !') + '</span>' +
+      (n < 24 ? '<span class="avent-suite">Une nouvelle case vous attend demain.</span>' : '');
+  }
+
+  function aventOuvertAujourdhui(jour) {
+    try { return window.localStorage.getItem('cr-avent') === String(jour); } catch (e) { return false; }
   }
 
   function avent(root) {
@@ -629,6 +639,7 @@
     var dessin = '<svg viewBox="0 0 140 156" focusable="false" aria-hidden="true"><defs>' +
       '<linearGradient id="deco-avent-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#62806A"/><stop offset="1" stop-color="#4A644F"/></linearGradient>' +
       '<radialGradient id="deco-avent-l"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".95"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient></defs>' +
+      '<ellipse class="aura" cx="70" cy="100" rx="78" ry="64" fill="url(#deco-avent-l)"/>' +
       '<ellipse class="lueur" cx="70" cy="76" rx="60" ry="36" fill="url(#deco-avent-l)"/>' +
       '<rect x="22" y="76" width="96" height="74" rx="6" fill="url(#deco-avent-g)"/>' +
       '<g fill="#F6F1EA" fill-opacity=".38">' + etoiles + '</g>' +
@@ -638,22 +649,62 @@
       '<path d="M70 60c-6-16-28-22-28-8 0 7 14 9 28 8zM70 60c6-16 28-22 28-8 0 7-14 9-28 8z" fill="#D07B56" stroke="#A85C3E" stroke-width="1.2"/>' +
       '<circle cx="70" cy="60" r="5" fill="#A85C3E"/>' +
       '<path d="M75 57c10-6 17-12 23-18" fill="none" stroke="#94533A" stroke-width="1.2"/>' +
-      '<circle cx="106" cy="30" r="15" fill="#FBF3DC" stroke="#C99A3E" stroke-width="1.5"/>' +
-      '<text class="jour" x="106" y="35.5" text-anchor="middle">' + (n || '\u2605') + '</text></g></svg>';
-    var o = objet(root, 'avent', dessin, n ? 'Ouvrir la case du ' + n + (n === 1 ? 'er' : '') + ' décembre (calendrier de l\'Avent)' : 'Ouvrir le cadeau');
+      '<circle cx="107" cy="29" r="17" fill="#C8734F" stroke="#FBF3DC" stroke-width="2.5"/>' +
+      '<text class="jour" x="107" y="35" text-anchor="middle">' + (n || '\u2605') + '</text></g></svg>';
+    var o = objet(root, 'avent', dessin, n ? 'Calendrier de l\'Avent : ouvrir la case du ' + n + (n === 1 ? 'er' : '') + ' décembre' : 'Ouvrir le cadeau');
     if (!o) { return; }
-    indice(o, 'avent', n ? 'Psst… ouvrez la case du jour !' : 'Psst… ouvrez le cadeau !');
+    o.boite.id = 'calendrier-avent';
+    var etiquette = document.createElement('span');
+    etiquette.className = 'avent-etiquette';
+    etiquette.setAttribute('aria-hidden', 'true');
+    o.bouton.appendChild(etiquette);
+    function etiqueter() {
+      var vue = n && aventOuvertAujourdhui(jour);
+      o.boite.classList.toggle('vu', !!vue);
+      etiquette.innerHTML = '<b>Calendrier de l\'Avent</b>' +
+        (!n ? 'Ouvrez le cadeau' : vue ? (n < 24 ? 'À demain : case du ' + (n + 1) : 'Joyeux Noël !') : 'Ouvrez la case du ' + n + (n === 1 ? '<sup>er</sup>' : ''));
+    }
+    etiqueter();
+    if (!o.boite.classList.contains('vu')) {
+      indice(o, 'avent-' + jour, n ? 'Psst… la case du jour vous attend : un petit conseil bien-être !' : 'Psst… ouvrez le cadeau !');
+    }
+    function fermer() {
+      o.boite.classList.remove('ouvert');
+      o.bulle.classList.remove('vue');
+    }
     o.bouton.addEventListener('click', function () {
       o.clics += 1;
       var ouvert = o.boite.classList.toggle('ouvert');
       if (!ouvert) {
-        dire(o, n && n < 24 ? 'À demain pour un nouveau conseil !' : 'Joyeuses fêtes !', 3500);
+        dire(o, n && n < 24 ? 'À demain pour un nouveau conseil !' : 'Joyeuses fêtes !', 3000);
         return;
       }
-      var p = point(o.bouton, 0.5, 0.45);
-      gerbe(p[0], p[1], [['etoile', 'guirlande']], petitEcran() ? 8 : 12);
-      dire(o, texteAvent(n, conseilsAvent()), 12000);
+      if (n) { try { window.localStorage.setItem('cr-avent', String(jour)); } catch (e) { /* stockage indisponible */ } }
+      etiqueter();
+      var p = point(o.bouton, 0.5, 0.4);
+      gerbe(p[0], p[1], [['etoile', 'guirlande']], petitEcran() ? 10 : 14);
+      dire(o, texteAvent(n, conseilsAvent()), -1);
     });
+    /* un clic ailleurs sur la page, ou la touche Échap, referme le paquet et sa bulle */
+    document.addEventListener('click', function (ev) {
+      if (o.boite.parentNode && o.boite.classList.contains('ouvert') && !o.boite.contains(ev.target)) { fermer(); }
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && o.boite.classList.contains('ouvert')) { fermer(); o.bouton.focus(); }
+    });
+    /* lien vers #calendrier-avent (bandeau, message…) : on fait défiler jusqu'au paquet, qui se signale */
+    function appel() {
+      if (window.location.hash !== '#calendrier-avent' || !o.boite.offsetParent) { return; }
+      try { window.sessionStorage.setItem('cr-indice-avent-' + jour, '1'); } catch (e) { /* stockage indisponible */ }
+      o.clics = o.clics || 0.5;   /* l'indice « Psst… » ne viendra pas couvrir le message */
+      o.boite.scrollIntoView({ block: 'center', behavior: calme() ? 'auto' : 'smooth' });
+      setTimeout(function () {
+        relancer(o.boite, 'appel', 1600);
+        if (!o.boite.classList.contains('ouvert')) { dire(o, n ? 'C\'est ici : ouvrez la case du jour !' : 'C\'est ici : ouvrez le cadeau !', 5000); }
+      }, calme() ? 0 : 600);
+    }
+    window.addEventListener('hashchange', appel);
+    setTimeout(appel, 350);
   }
 
   /* Glace de l'été : une boule pour commencer ; chaque clic en ajoute une, jusqu'à cinq et la cerise… puis une nouvelle glace. */
