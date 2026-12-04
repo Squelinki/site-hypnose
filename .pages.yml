@@ -316,6 +316,11 @@ content:
         label: Lien pour lire les avis Google (facultatif)
         type: string
         description: "Adresse de la fiche Google (bouton Partager). Vide : on utilise la fiche Google des infos pratiques."
+      - name: google_masquer
+        label: Avis Google à ne pas afficher (automatique)
+        type: string
+        list: true
+        description: "Les 5 avis Google les plus récents s'ajoutent tout seuls chaque nuit. Pour en cacher un, écrivez ici le nom tel qu'il apparaît sur le site, par exemple « Samy T. »."
       - name: liste
         label: "Avis affichés (Facebook et Google : ils sont triés automatiquement, le plus récent en premier)"
         type: object

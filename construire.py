@@ -15,6 +15,8 @@ import shutil
 import subprocess
 import sys
 import unicodedata
+import os
+import urllib.request
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -272,7 +274,75 @@ def date_fr(d):
     return f"{'1er' if d.day == 1 else d.day} {MOIS[d.month - 1]} {d.year}"
 
 
+# Avis Google automatiques : si la clé GOOGLE_PLACES_KEY est fournie (secret GitHub), la note, le nombre
+# d'avis et les avis récents (5 au maximum, limite de Google) sont lus chez Google à chaque construction.
+# En cas d'erreur, rien ne bloque : on garde ce qui est saisi dans le CMS.
+RECHERCHE_FICHE = "Caroline Roulleau hypnose Paris 16"
+
+
+def appel_google(url, cle, masque, corps=None):
+    req = urllib.request.Request(url, data=json.dumps(corps).encode() if corps else None,
+                                 headers={"X-Goog-Api-Key": cle, "X-Goog-FieldMask": masque, "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return json.load(r)
+
+
+def norm(t):
+    return " ".join(sans_accents(chaine(t)).lower().split())
+
+
+def nom_abrege(nom):
+    mots = nom.split()
+    return nom if len(mots) < 2 else f"{mots[0]} {mots[-1][0].upper()}."
+
+
+def lire_avis_google():
+    cle = os.environ.get("GOOGLE_PLACES_KEY", "").strip()
+    if not cle:
+        return None
+    try:
+        place = os.environ.get("GOOGLE_PLACE_ID", "").strip()
+        if not place:
+            r = appel_google("https://places.googleapis.com/v1/places:searchText", cle, "places.id",
+                             {"textQuery": RECHERCHE_FICHE, "languageCode": "fr"})
+            place = (r.get("places") or [{}])[0].get("id")
+            if not place:
+                raise Erreur(f"fiche introuvable avec la recherche « {RECHERCHE_FICHE} »")
+        d = appel_google(f"https://places.googleapis.com/v1/places/{place}?languageCode=fr", cle,
+                         "displayName,rating,userRatingCount,reviews,googleMapsUri")
+    except Exception as e:  # réseau, clé refusée, quota… : on continue avec le CMS
+        print(f"Avis Google automatiques : non disponibles ({e}). On garde les valeurs du CMS.")
+        return None
+    avis = []
+    for r in d.get("reviews") or []:
+        orig = r.get("originalText") or {}
+        texte = (orig.get("text") if orig.get("languageCode", "fr").startswith("fr") else None) or (r.get("text") or {}).get("text") or ""
+        nom = chaine((r.get("authorAttribution") or {}).get("displayName")).strip()
+        try:
+            date = datetime.date.fromisoformat(chaine(r.get("publishTime"))[:10])
+        except ValueError:
+            continue
+        if texte.strip() and nom:
+            avis.append({"texte": " ".join(texte.split()), "nom": nom_abrege(nom), "date": date, "source": "google", "auto": True})
+    print(f"Avis Google automatiques : {(d.get('displayName') or {}).get('text')} — note {d.get('rating')}, "
+          f"{d.get('userRatingCount')} avis, {len(avis)} avis avec texte récupérés.")
+    return {"note": d.get("rating"), "nombre": d.get("userRatingCount"), "lien": d.get("googleMapsUri"), "avis": avis}
+
+
 def preparer_avis(avis):
+    auto = lire_avis_google()
+    if auto:
+        if auto["nombre"]:
+            avis["google_note"], avis["google_nombre"] = auto["note"], auto["nombre"]
+        if not chaine(avis.get("google_lien")).strip() and auto["lien"]:
+            avis["google_lien"] = auto["lien"]
+        masques = {norm(chaine(n)) for n in avis.get("google_masquer") or [] if chaine(n).strip()}
+        deja = {norm(chaine(x.get("nom"))) for x in avis.get("liste") or []}
+        for x in auto["avis"]:
+            n = norm(x["nom"])
+            if n not in deja and n not in masques and n.split()[0] not in masques:
+                avis.setdefault("liste", []).append(x)
+                deja.add(n)
     for x in avis.get("liste") or []:
         d = x.get("date")
         if not isinstance(d, datetime.date):
