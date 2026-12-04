@@ -1,28 +1,41 @@
 recommandations: 11
 pourcentage: 100
-lien: "https://www.facebook.com/carolineroulleauhypnose/reviews"
+lien: https://www.facebook.com/carolineroulleauhypnose/reviews
+google_note: 5
+google_nombre: 4
+google_lien: https://maps.app.goo.gl/C7PD3oCqxhE1VJ5p8
 liste:
-  - texte: "Excellente professionnelle aux grandes qualités humaines"
-    nom: "Laetitia F."
-    date: "2018-03-14"
-  - texte: "Une très bonne professionnelle en qui avoir toute confiance…"
-    nom: "Raphaelle L."
-    date: "2018-03-14"
-  - texte: "Une grande professionnelle, beaucoup d'écoute."
-    nom: "Cécile C."
-    date: "2018-03-14"
-  - texte: "Un très grand merci Caroline, tu m'as fait un bien fou, grâce à toi je vais mieux. Merci"
-    nom: "Benedite D."
-    date: "2018-03-14"
-  - texte: "Une excellente professionnelle avec un vrai suivi. Je recommande vivement."
-    nom: "Valérie D."
-    date: "2018-03-14"
-  - texte: "Excellente, compétente et chaleureuse !"
-    nom: "Marie-Odile B."
-    date: "2018-03-14"
-  - texte: "Excellente thérapeute qui fait des miracles."
-    nom: "Catherine C."
-    date: "2018-03-14"
-  - texte: "Très compétente !"
-    nom: "Salima B."
-    date: "2018-03-14"
+  - texte: Excellente professionnelle aux grandes qualités humaines
+    nom: Laetitia F.
+    source: facebook
+    date: 2018-03-14
+  - texte: Une très bonne professionnelle en qui avoir toute confiance…
+    nom: Raphaelle L.
+    source: facebook
+    date: 2018-03-14
+  - texte: Une grande professionnelle, beaucoup d'écoute.
+    nom: Cécile C.
+    source: facebook
+    date: 2018-03-14
+  - texte: >-
+      Un très grand merci Caroline, tu m'as fait un bien fou, grâce à toi je
+      vais mieux. Merci
+    nom: Benedite D.
+    source: facebook
+    date: 2018-03-14
+  - texte: Une excellente professionnelle avec un vrai suivi. Je recommande vivement.
+    nom: Valérie D.
+    source: facebook
+    date: 2018-03-14
+  - texte: Excellente, compétente et chaleureuse !
+    nom: Marie-Odile B.
+    source: facebook
+    date: 2018-03-14
+  - texte: Excellente thérapeute qui fait des miracles.
+    nom: Catherine C.
+    source: facebook
+    date: 2018-03-14
+  - texte: Très compétente !
+    nom: Salima B.
+    source: facebook
+    date: 2018-03-14
