@@ -1,6 +1,9 @@
 # Construit et publie le site sur GitHub Pages.
-# Se lance tout seul à chaque modification (depuis le CMS ou depuis GitHub), et chaque 1er janvier
-# pour mettre à jour l'année du pied de page. Bouton « Run workflow » (onglet Actions) pour le relancer à la main.
+# Se lance tout seul à chaque modification (depuis le CMS ou depuis GitHub), et chaque nuit grâce à la tâche
+# « Mise à jour de la nuit » (mise-a-jour-de-nuit.yml : avis Google, année du pied de page au 1er janvier).
+# Bouton « Run workflow » (onglet Actions) pour le relancer à la main.
+# Volontairement sans lancement programmé : GitHub met en pause les tâches programmées d'un dépôt public resté
+# 60 jours sans modification, et cette pause empêcherait aussi la publication des modifications faites dans le CMS.
 # Si la construction échoue, le site en ligne ne change pas : le message d'erreur s'affiche dans l'onglet Actions.
 name: Publier le site
 
@@ -8,8 +11,6 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  schedule:
-    - cron: "30 3 * * *"
 
 permissions:
   contents: read
