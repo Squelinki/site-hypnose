@@ -1,0 +1,4 @@
+# Date enregistrée automatiquement par la tâche « Mise à jour de la nuit » quand le site n'a pas été modifié
+# depuis 30 jours : GitHub met en pause les tâches programmées d'un dépôt resté 60 jours sans modification.
+# Ne pas supprimer (sans danger pour le site).
+2026-12-07 02:51:40 UTC
