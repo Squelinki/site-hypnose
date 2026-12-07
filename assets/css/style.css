@@ -76,14 +76,22 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 body > main { flex: 1 0 auto; }   /* le contenu prend la place libre et pousse le pied de page en bas */
+/* iPhone, site ouvert depuis l'écran d'accueil : si la barre d'état (heure, batterie) recouvre le haut de l'écran,
+   le site commence juste en dessous, l'en-tête s'arrête sous elle et la zone garde la couleur du fond.
+   Ailleurs, la marge « sûre » vaut 0 : rien ne change. */
+body { padding-top: env(safe-area-inset-top, 0px); }
+body::before { content: ""; position: fixed; z-index: 55; top: 0; left: 0; right: 0; height: env(safe-area-inset-top, 0px); background: var(--lin); pointer-events: none; }
 img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
 :where(h1, h2, h3) { font-family: var(--police-titres); font-weight: 400; line-height: 1.12; margin: 0; }
 :where(p, figure, blockquote, ul, ol) { margin: 0; }
 strong { font-weight: 700; }
-section[id] { scroll-margin-top: 90px; }
+section[id] { scroll-margin-top: 90px; scroll-margin-top: calc(90px + env(safe-area-inset-top, 0px)); }
 :focus-visible { outline: 3px solid var(--sauge-profonde); outline-offset: 3px; border-radius: 4px; }
 .wrap { max-width: var(--largeur); margin: 0 auto; padding: 0 40px; }
+/* iPhone à l'horizontale : le texte ne passe jamais sous l'encoche (marges « sûres » fournies par le téléphone,
+   0 partout ailleurs ; la ligne précédente sert aux très vieux navigateurs) */
+.wrap { padding: 0 max(40px, env(safe-area-inset-right)) 0 max(40px, env(safe-area-inset-left)); }
 .nw { white-space: nowrap; }
 .skip { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 16px; border-radius: 8px; background: var(--vert-fond); color: #fff; text-decoration: none; }
 .skip:focus { top: 12px; }
@@ -118,7 +126,7 @@ h1 > .eyebrow { display: block; font-family: var(--police-texte); font-style: no
 .btn[disabled] { opacity: .6; cursor: wait; }
 
 /* 5. EN-TÊTE ET MENU ------------------------------------------------------- */
-.site-header { position: sticky; top: 0; z-index: 50; background: var(--fond-entete); -webkit-backdrop-filter: saturate(140%) blur(10px); backdrop-filter: saturate(140%) blur(10px); border-bottom: 1px solid var(--trait-entete); }
+.site-header { position: sticky; top: 0; top: env(safe-area-inset-top, 0px); z-index: 50; background: var(--fond-entete); -webkit-backdrop-filter: saturate(140%) blur(10px); backdrop-filter: saturate(140%) blur(10px); border-bottom: 1px solid var(--trait-entete); }
 .header-inner { display: flex; align-items: center; gap: 24px; height: 80px; }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
 .brand-logo { flex: none; width: 46px; height: 46px; }
@@ -390,7 +398,7 @@ h1 > .eyebrow { display: block; font-family: var(--police-texte); font-style: no
 .todo { background: #FBEBD9; border-radius: 6px; padding: 1px 6px; }
 
 /* 17. PIED DE PAGE --------------------------------------------------------- */
-.site-footer { background: var(--pied); color: #EDE6DA; padding: 64px 0 34px; font-size: 14.5px; }
+.site-footer { background: var(--pied); color: #EDE6DA; padding: 64px 0 34px; padding-bottom: calc(34px + env(safe-area-inset-bottom, 0px)); font-size: 14.5px; }
 .site-footer a { color: inherit; text-decoration: none; }
 .site-footer a:hover { text-decoration: underline; }
 .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; }
@@ -425,7 +433,7 @@ h1 > .eyebrow { display: block; font-family: var(--police-texte); font-style: no
 @media (max-width: 1000px) {
   .burger { display: flex; margin-left: 2px; }
   .theme-btn { margin-left: auto; }
-  .nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; margin: 0; padding: 6px 22px 16px; background: var(--creme); box-shadow: 0 18px 30px -18px rgba(0,0,0,.35); font-size: 16px; }
+  .nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; margin: 0; padding: 6px 22px 16px; padding: 6px max(22px, env(safe-area-inset-right)) 16px max(22px, env(safe-area-inset-left)); background: var(--creme); box-shadow: 0 18px 30px -18px rgba(0,0,0,.35); font-size: 16px; }
   .nav a { padding: 13px 0; border-bottom: 1px solid var(--menu-trait); white-space: normal; }
   .nav a:last-child { border-bottom: 0; }
   .nav a[aria-current] { border-bottom-color: var(--menu-trait); font-weight: 700; }
@@ -468,7 +476,7 @@ h1 > .eyebrow { display: block; font-family: var(--police-texte); font-style: no
 /* 20. MOBILES -------------------------------------------------------------- */
 @media (max-width: 900px) {
   body { font-size: 16.5px; }
-  .wrap { padding: 0 22px; }
+  .wrap { padding: 0 22px; padding: 0 max(22px, env(safe-area-inset-right)) 0 max(22px, env(safe-area-inset-left)); }
   .sec, .band { padding: 68px 0; }
   .h2 { font-size: 32px; }
   .lead2, .intro-text { font-size: 16.5px; }
@@ -510,6 +518,9 @@ h1 > .eyebrow { display: block; font-family: var(--police-texte); font-style: no
   .cta-box { padding: 32px 26px; }
   .cta-box h2 { font-size: 27px; }
   .mobile-bar { display: flex; position: sticky; bottom: 0; z-index: 40; gap: 10px; padding: 12px 16px 16px; background: var(--barre-mobile); box-shadow: 0 -10px 30px -16px rgba(0,0,0,.35); }
+  /* iPhone : les boutons restent au-dessus du petit trait en bas de l'écran (application ou Safari plein écran) */
+  .mobile-bar { padding: 12px max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+  .site-footer { padding-bottom: 34px; }   /* sur mobile, c'est la barre « Appeler / Écrire » qui s'en charge */
   .mobile-bar .btn { flex: 1; height: 48px; font-size: 15px; }
   .avis-head { gap: 22px; }
   .avis-score { padding: 18px 22px 18px 20px; gap: 16px; }
@@ -1154,7 +1165,7 @@ html:not(.js) :is(.vf-choix, .vf-retour, .vf-bilan) { display: none; }
 
 /* Petite surprise cachée : le pendule (5 clics sur le logo du pied de page, ou taper « hypnose » au clavier) */
 .foot-logo[data-surprise] { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
-.surprise { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 24px; overflow: auto; background: rgba(20,23,21,.84); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #F6F1EA; text-align: center; opacity: 0; transition: opacity .6s ease; }
+.surprise { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 24px; padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left)); overflow: auto; background: rgba(20,23,21,.84); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #F6F1EA; text-align: center; opacity: 0; transition: opacity .6s ease; }
 .surprise.ouverte { opacity: 1; }
 .surprise-boite { display: grid; justify-items: center; gap: 12px; max-width: 540px; }
 .surprise-pendule { width: 110px; height: 230px; overflow: visible; transform-origin: 55px 6px; }
