@@ -53,7 +53,7 @@ Pages CMS est gratuit et open source. Il n'héberge rien : il enregistre directe
 |---|---|
 | **Annonces et décorations** | Les bandeaux, encarts et décorations de chaque période de l'année (section 3) |
 | **Coordonnées, horaires et tarifs** | Téléphone, e-mail, adresse, accès, horaires, tarifs, moyens de paiement, réseaux sociaux, fiche Google, adresse du formulaire. Repris automatiquement sur toutes les pages et transmis à Google |
-| **Avis** | Les témoignages de l'accueil, Facebook et Google mélangés (triés automatiquement, le plus récent en premier : choisissez « Publié sur » pour chaque avis), le nombre de recommandations Facebook, et la note et le nombre d'avis Google (à recopier de temps en temps depuis la fiche Google ; 0 avis = rien d'affiché côté Google) |
+| **Avis** | Les témoignages de l'accueil, Facebook et Google mélangés (triés automatiquement, le plus récent en premier : choisissez « Publié sur » pour chaque avis), le nombre de recommandations Facebook, et la note et le nombre d'avis Google (0 avis = rien d'affiché côté Google). **Mise à jour automatique** : si le secret GitHub `GOOGLE_PLACES_KEY` est enregistré (Settings → Secrets and variables → Actions), le site lit chaque nuit chez Google la note, le nombre d'avis et les 5 avis les plus récents avec texte, et les ajoute à ceux du CMS (sans doublon). Pour cacher un avis Google, inscrivez son nom (« Samy T. ») dans « Avis Google à ne pas afficher ». Si Google ne répond pas, le site garde les valeurs du CMS ; le détail s'affiche dans l'onglet Actions, étape « Construire le site ». |
 | **Vrai ou faux ?** | Le petit jeu de l'accueil, qui remplace la liste de questions : une affirmation, on répond « Vrai » ou « Faux », la carte se retourne et donne l'explication. L'interrupteur tout en haut l'active ou le désactive |
 | **Questions fréquentes (FAQ)** | La FAQ classique de l'accueil (« Vos questions »), affichée à la place du jeu quand « Vrai ou faux ? » est désactivé |
 | **Pages thématiques** | Les pages « Arrêt du tabac », « Sommeil », « Stress et anxiété », « Poids et alimentation », « Peurs et phobies » (section 3 bis) ; on peut en ajouter |
@@ -219,11 +219,20 @@ Le logo « HR » (Hypnose Roulleau) apparaît dans l'en-tête, le pied de page, 
 | `assets/img/logo-hypnose-roulleau.svg` et `.png` | Le logo d'origine (fond transparent), déclaré à Google |
 | `favicon.svg`, `favicon.ico` | L'icône de l'onglet (anneau un peu plus épais pour rester lisible en tout petit) |
 | `apple-touch-icon.png` | L'icône quand on ajoute le site à l'écran d'accueil d'un iPhone ou d'un iPad |
+| `assets/img/icone-192.png`, `icone-512.png`, `icone-masquable-512.png` | Les icônes de l'application sur Android et sur ordinateur (la « masquable » a plus de marge : Android la découpe en rond ou en carré arrondi) |
 | `assets/img/partage.jpg` | L'image qui s'affiche quand on partage un lien du site |
 
 **L'icône de l'onglet se met à jour toute seule.** Les navigateurs gardent longtemps en mémoire la petite icône d'un site. Pour l'éviter, son adresse porte une empreinte qui change automatiquement dès que le fichier change (par exemple `favicon.svg?v=1a2b3c4d`) : à la visite suivante, le navigateur charge la nouvelle icône. Il en va de même pour le logo, les styles et les scripts. Si votre onglet montre encore l'ancienne icône juste après une mise à jour, attendez quelques minutes puis fermez l'onglet et rouvrez le site. Dans les résultats de Google, l'icône change au prochain passage de Google sur le site (quelques jours à quelques semaines).
 
 Pour changer de logo, demandez-moi : les icônes et l'image de partage doivent être refaites en même temps.
+
+### Le site en application sur un téléphone
+
+Sur iPhone : ouvrez le site dans Safari, touchez **Partager** (le carré avec une flèche), puis **Sur l'écran d'accueil**, et laissez « Ouvrir comme app web » activé si l'option apparaît. Sur Android : menu ⋮ de Chrome, puis **Ajouter à l'écran d'accueil** (ou **Installer l'application**).
+
+Le site s'ouvre alors comme une application : sans barre d'adresse, avec l'icône « HR » et le nom **C. Roulleau** dessous. Le contenu reste celui du site en ligne : chaque modification faite dans le CMS y apparaît aussi, sans rien réinstaller. Les boutons « Appeler / Écrire » et le texte restent à l'écart de l'encoche et du petit trait en bas de l'écran.
+
+Le nom sous l'icône se change au moment de l'ajout (il est modifiable dans la fenêtre de l'iPhone). Pour changer le nom proposé à tout le monde, modifiez `NOM_APPLI` au début de `construire.py` (12 caractères au plus, sinon l'iPhone le coupe).
 
 ---
 

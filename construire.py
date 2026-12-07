@@ -32,6 +32,12 @@ ICI = Path(__file__).resolve().parent
 SORTIE = ICI / "_site"
 SITE_URL = "https://hypnose-roulleau.fr"
 FICHIERS_RACINE = ["favicon.ico", "favicon.svg", "apple-touch-icon.png", "robots.txt", "CNAME"]
+# Site ajouté à l'écran d'accueil d'un téléphone (iPhone : Partager > Sur l'écran d'accueil) : il s'ouvre alors
+# comme une application. NOM_APPLI s'affiche sous l'icône : 12 caractères au plus, sinon l'iPhone le coupe.
+NOM_APPLI = "C. Roulleau"
+NOM_APPLI_COMPLET = "Caroline Roulleau, hypnothérapeute"
+ICONES_APPLI = [("assets/img/icone-192.png", "192x192", "any"), ("assets/img/icone-512.png", "512x512", "any"),
+                ("assets/img/icone-masquable-512.png", "512x512", "maskable")]
 AUJOURDHUI = datetime.datetime.now(ZoneInfo("Europe/Paris")).date()
 ANNEE = AUJOURDHUI.year
 JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
@@ -836,6 +842,20 @@ def optimiser_medias():
         print(f"  image allégée : {f.relative_to(SORTIE)}")
 
 
+def ecrire_manifeste(description):
+    """Fiche de l'application (manifest.webmanifest) lue par les téléphones quand on ajoute le site à l'écran
+    d'accueil : nom, icônes, couleurs, et ouverture en plein écran, sans la barre d'adresse du navigateur.
+    L'iPhone prend son icône dans apple-touch-icon.png ; Android et les ordinateurs, dans les icônes ci-dessus."""
+    manifeste = {
+        "id": "/", "name": NOM_APPLI_COMPLET, "short_name": NOM_APPLI, "description": description,
+        "lang": "fr", "dir": "ltr", "start_url": "/", "scope": "/", "display": "standalone",
+        "background_color": "#F6F1EA", "theme_color": "#F6F1EA", "categories": ["health", "lifestyle"],
+        "icons": [{"src": "/" + version(f), "sizes": taille, "type": "image/png", "purpose": usage}
+                  for f, taille, usage in ICONES_APPLI if (SORTIE / f).is_file()],
+    }
+    (SORTIE / "manifest.webmanifest").write_text(json.dumps(manifeste, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def construire():
     if SORTIE.exists():
         shutil.rmtree(SORTIE)
@@ -858,8 +878,9 @@ def construire():
         "avis": preparer_avis(lire("avis.yml")), "faq": preparer_faq() if not vrai_faux else {"questions": []},
         "vrai_faux": vrai_faux, "lectures": preparer_lectures(lire("lectures.yml")),
         "themes": themes, "surprise": preparer_surprise(), "bon_cadeau": preparer_bon_cadeau(), "plan": carte,
-        "navigation": navigation, "site_url": SITE_URL, "annee": ANNEE,
+        "navigation": navigation, "site_url": SITE_URL, "annee": ANNEE, "nom_appli": NOM_APPLI,
     }
+    ecrire_manifeste(chaine(pages["accueil"].get("seo_description")).strip() or "Hypnothérapeute à Paris 16e, sur rendez-vous.")
     ld = donnees_google(infos, pages["qui"], themes, navigation, carte)
 
     # --strict (pour les tests) : toute variable inconnue dans un modèle arrête la construction
