@@ -181,7 +181,8 @@ La **neige sur tout le site** (décembre) tombe légèrement devant toute la pag
 - **Revenir en arrière** : sur GitHub, ouvrez le fichier concerné dans `contenu/`, bouton **History**, choisissez une version précédente et recopiez-la. Les enregistrements faits depuis le CMS y apparaissent sous la forme « Update … (via Pages CMS) ».
 - **Installer une mise à jour que je vous envoie** : page du dépôt → **Add file** → **Upload files**, glissez le contenu du dossier reçu, puis **Commit changes**. Ces paquets de mise à jour ne contiennent pas vos textes ni vos images (dossiers `contenu/` et `assets/img/medias/`), sauf un fichier nouveau ou un fichier que je vous signale dans mon message, préparé à partir de votre dernière version : ce que vous avez modifié dans le CMS est conservé. **N'envoyez plus le paquet complet `site-hypnose-roulleau`** : il remplacerait vos textes par ceux d'origine.
 - **Relancer la publication à la main** : onglet **Actions** → **Publier le site** → **Run workflow**.
-- **L'année du pied de page** (« © 2027 Caroline Roulleau ») change toute seule le 1er janvier, dans le navigateur des visiteurs. GitHub republie aussi le site chaque 1er janvier ; si le dépôt n'a reçu aucune modification depuis 60 jours, GitHub peut mettre cette tâche annuelle en pause (onglet **Actions** → **Publier le site** → **Enable workflow** pour la réactiver). Ce n'est pas grave : l'année affichée reste juste.
+- **La mise à jour de la nuit** : chaque nuit, la tâche **Mise à jour de la nuit** relance la publication, pour les avis Google et pour l'année du pied de page au 1er janvier. GitHub la lance souvent avec quelques heures de retard (parfois en début d'après-midi) : c'est normal. GitHub met en pause les tâches programmées d'un dépôt resté 60 jours sans modification ; pour l'éviter, quand le site n'a pas été modifié depuis 30 jours, la tâche enregistre elle-même la date et l'heure dans `.github/activite.txt` (commit « Garder la mise à jour de nuit active », sans effet sur le site). Si elle était malgré tout mise en pause un jour, seuls les avis Google cesseraient de se mettre à jour : onglet **Actions** → **Mise à jour de la nuit** → **Enable workflow**. Les modifications faites dans le CMS, elles, sont toujours publiées : la tâche **Publier le site** n'est pas programmée, GitHub ne la met jamais en pause.
+- **L'année du pied de page** (« © 2027 Caroline Roulleau ») change toute seule le 1er janvier dans le navigateur des visiteurs, et dans les pages du site à la mise à jour de la nuit suivante.
 
 ---
 
@@ -249,6 +250,7 @@ Le nom sous l'icône se change au moment de l'ajout (il est modifiable dans la f
 | `contenu/calendrier-avent.yml` | Les conseils du calendrier de l'Avent (rubrique du CMS) |
 | `construire.py` | Le programme qui fabrique le site à partir de `contenu/` et `modeles/` |
 | `.pages.yml` | La configuration du CMS (rubriques et champs) |
-| `.github/workflows/publier-le-site.yml` | La publication automatique |
+| `.github/workflows/publier-le-site.yml` | La publication automatique, à chaque modification |
+| `.github/workflows/mise-a-jour-de-nuit.yml` | La mise à jour de la nuit (avis Google), qui évite aussi la mise en pause par GitHub (`.github/activite.txt`) |
 
 Pour fabriquer le site sur un ordinateur : `pip install -r requirements.txt` puis `python construire.py` ; le résultat est dans le dossier `_site/`.
