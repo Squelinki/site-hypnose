@@ -273,7 +273,29 @@ def preparer_infos(infos):
                         for nom, ic, cle in [("Instagram", "instagram", "instagram"), ("Facebook", "facebook", "facebook"),
                                              ("LinkedIn", "linkedin", "linkedin")] if infos.get(cle)]
     infos["fiche_google"] = chaine(infos.get("fiche_google")).strip()
+
+    # Codes de vérification Google Search Console et Bing Webmaster Tools (CMS : Coordonnées › Référencement),
+    # ajoutés dans l'en-tête de la page d'accueil seulement
+    ref = infos.get("referencement") or {}
+    for cle, nom in [("google", "Google Search Console"), ("bing", "Bing Webmaster Tools")]:
+        infos[f"verification_{cle}"] = code_verification(ref.get(cle), nom)
     return infos
+
+
+def code_verification(v, nom):
+    """Code collé dans le CMS : le code seul, ou toute la balise <meta …> copiée telle quelle (on garde son contenu)."""
+    t = chaine(v).strip()
+    if not t:
+        return ""
+    m = re.search(r"""content\s*=\s*["']([^"']*)["']""", t) or re.search(r"<user>\s*([^<]*?)\s*</user>", t)
+    if m:
+        t = m.group(1)
+    t = t.strip().strip("\"'").strip()
+    if re.fullmatch(r"[A-Za-z0-9_\-+/=]{6,200}", t):
+        return t
+    print(f"Attention : code de vérification {nom} non reconnu, ignoré (dans le CMS, collez le code de la "
+          f"méthode « balise HTML » ou « balise meta »).")
+    return ""
 
 
 def date_fr(d):

@@ -288,6 +288,17 @@ content:
         label: Adresse Formspree du formulaire de contact
         type: string
         description: "Ne pas modifier, sauf changement de compte Formspree."
+      - name: referencement
+        label: Référencement (Google Search Console, Bing Webmaster Tools)
+        type: object
+        description: "Codes qui prouvent à Google et à Bing que le site est à vous. Collez le code (ou toute la balise <meta …>), enregistrez, attendez la fin de la publication (1 à 2 minutes) puis cliquez sur « Valider » dans l'outil. Laissez ensuite les codes en place : Google et Bing revérifient de temps en temps."
+        fields:
+          - name: google
+            label: "Code Google Search Console (méthode « Balise HTML »)"
+            type: string
+          - name: bing
+            label: "Code Bing Webmaster Tools (méthode « Balise meta »)"
+            type: string
 
   - name: avis
     label: Avis
@@ -307,7 +318,7 @@ content:
       - name: google_note
         label: Note Google (sur 5)
         type: number
-        description: "Par exemple 5 ou 4.9. Recopiez la note affichée sur la fiche Google."
+        description: "Par exemple 5 ou 4.9. Recopiez la note affichée sur la fiche Google. Si la mise à jour automatique est activée, elle se remplit toute seule chaque nuit."
       - name: google_nombre
         label: Nombre d'avis Google
         type: number
@@ -320,7 +331,7 @@ content:
         label: Avis Google à ne pas afficher (automatique)
         type: string
         list: true
-        description: "Les 5 avis Google les plus récents s'ajoutent tout seuls chaque nuit. Pour en cacher un, écrivez ici le nom tel qu'il apparaît sur le site, par exemple « Samy T. »."
+        description: "Si la mise à jour automatique est activée, les 5 avis Google les plus récents s'ajoutent tout seuls chaque nuit. Pour en cacher un, écrivez ici le nom tel qu'il apparaît sur le site, par exemple « Samy T. »."
       - name: liste
         label: "Avis affichés (Facebook et Google : ils sont triés automatiquement, le plus récent en premier)"
         type: object
@@ -806,6 +817,17 @@ content:
                 label: Formations (liste courte)
                 type: string
                 list: true
+          - name: respiration
+            label: Bloc « Respirez » (exercice de respiration)
+            type: object
+            description: "Citation affichée au-dessus de l'exercice. Laissez la case Citation vide pour ne rien afficher. Les guillemets « » sont ajoutés tout seuls."
+            fields:
+              - name: citation
+                label: Citation
+                type: text
+              - name: citation_auteur
+                label: Auteur de la citation
+                type: string
           - name: contact
             label: Bloc « Prendre rendez-vous »
             type: object
