@@ -22,7 +22,7 @@
     '.cards > li', '.steps > li', '.methods > li', '.facts > *', '.timeline > li',
     '.faq-list > details', '.more-group', '.cta-box', '.avis-head > *', '.avis-scroll', '.avis-note',
     '.encart-seul > *', '.vf-liste > li', '.themes-cartes > li', '.calc-grid > *', '.calc-sante', '.plan-grid > *',
-    '.theme-grid > *', '.zoom'
+    '.theme-grid > *', '.zoom', '.pensee'
   ].join(',');
 
   function reduceMotion() {
