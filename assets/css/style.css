@@ -239,6 +239,12 @@ h1 > .eyebrow { display: block; font-family: var(--police-texte); font-style: no
 .ethic { margin-top: 24px; padding-left: 16px; border-left: 2px solid var(--sauge); font-family: var(--police-titres); font-style: italic; font-size: 18px; line-height: 1.5; }
 
 /* 12. EXERCICE DE RESPIRATION ---------------------------------------------- */
+/* Citation au-dessus de l'exercice (CMS : Textes des pages › Accueil › Bloc « Respirez ») */
+.pensee { max-width: 800px; margin: 0 auto 76px; text-align: center; }
+.pensee blockquote { font-family: var(--police-titres); font-style: italic; font-size: 29px; line-height: 1.42; color: var(--texte-fort); text-wrap: balance; }
+.pensee figcaption { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 20px; font-size: 12.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--terracotta); }
+.pensee-ligne { display: block; }
+.pensee figcaption::before, .pensee figcaption::after { content: ""; width: 34px; height: 1px; background: var(--sauge); }
 .breathe-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
 .breathe-options { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin-top: 26px; }
 .breathe-durees, .calc-mode { display: inline-flex; gap: 4px; margin: 0; padding: 4px; border: 0; border-radius: 999px; background: var(--creme); }
@@ -501,6 +507,8 @@ h1 > .eyebrow { display: block; font-family: var(--police-texte); font-style: no
   .more-title { font-size: 18.5px; }
   .infos { grid-template-columns: 1fr; gap: 22px; }
   .foot-grid { grid-template-columns: 1fr; gap: 28px; }
+  .pensee { margin-bottom: 52px; }
+  .pensee blockquote { font-size: 22px; }
   .breathe-stage { width: 280px; height: 280px; }
   .breathe-orb { width: 210px; height: 210px; }
   .breathe-stage .ring.r2 { inset: 36px; }
