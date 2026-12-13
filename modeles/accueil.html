@@ -147,7 +147,22 @@
   </div>
 </section>
 
+{%- set pensee = (c.respiration or {}) if c.respiration is defined else {} %}
+{%- set pensee_texte = pensee.citation|ou('')|trim('«»"“” ') %}
 <section class="sec" id="respiration" data-breathe aria-labelledby="t-resp">
+{%- if pensee_texte %}
+  <!-- Citation modifiable dans le CMS : Textes des pages › Accueil › Bloc « Respirez » (case vide = pas de citation) -->
+  <div class="wrap">
+    <figure class="pensee">
+{#- s'il y a deux-points, la suite commence une nouvelle ligne #}
+{%- set morceaux = pensee_texte.split(' : ', 1) %}
+      <blockquote><p>{% if morceaux|length == 2 %}<span class="pensee-ligne">« {{ morceaux[0]|texte }} :</span> <span class="pensee-ligne">{{ morceaux[1]|texte }} »</span>{% else %}« {{ pensee_texte|texte }} »{% endif %}</p></blockquote>
+{%- if pensee.citation_auteur|ou('') %}
+      <figcaption>{{ pensee.citation_auteur|texte }}</figcaption>
+{%- endif %}
+    </figure>
+  </div>
+{%- endif %}
   <div class="wrap breathe-grid">
     <div>
       <p class="eyebrow">Exercice · La cohérence cardiaque</p>

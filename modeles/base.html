@@ -11,9 +11,10 @@
 {% if noindex %}  <meta name="robots" content="noindex">
 {% else %}  <meta name="robots" content="max-image-preview:large">
   <link rel="canonical" href="{{ adresse_page }}">
-{% endif %}{% if fichier == 'index.html' %}  <!-- GOOGLE SEARCH CONSOLE : si Google vous demande d'ajouter une « balise HTML » pour valider le site,
-       collez-la juste sous ce commentaire, dans modeles/base.html (inutile si vous validez par le DNS, voir GUIDE.md) -->
-{% endif %}  <meta property="og:type" content="website">
+{% endif %}{% if fichier == 'index.html' %}{#- codes de vérification : CMS › Coordonnées, horaires et tarifs › Référencement (voir GUIDE.md) -#}
+{% if infos.verification_google %}  <meta name="google-site-verification" content="{{ infos.verification_google|attr }}">
+{% endif %}{% if infos.verification_bing %}  <meta name="msvalidate.01" content="{{ infos.verification_bing|attr }}">
+{% endif %}{% endif %}  <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Caroline Roulleau – Hypnothérapeute">
   <meta property="og:title" content="{{ seo_titre|attr }}">
